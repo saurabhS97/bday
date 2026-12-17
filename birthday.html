@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>A Special Day ✨</title>
+  <meta name="claude:search" content="A birthday surprise page with a starry night sky. A visitor enters their name; the right name opens a gift box that reveals a Happy Birthday celebration with a cake, confetti, balloons and fireworks. On other days it shows a countdown." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
@@ -474,8 +475,9 @@ const FORMAL_MESSAGES = [
 const WISH_TEXT =
   "Wishing you a year full of laughter, love and little adventures. You make every day brighter 💖";
 
-// For testing on other days, open the page as: index.html?test=1
-const TEST_MODE = new URLSearchParams(window.location.search).has("test");
+// For testing on other days, open the page as: index.html?test=1  (or add #test to the URL)
+const TEST_MODE =
+  new URLSearchParams(window.location.search).has("test") || window.location.hash === "#test";
 
 // ---------- Helpers ----------
 const $ = (id) => document.getElementById(id);

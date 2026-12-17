@@ -13,8 +13,9 @@ const FORMAL_MESSAGES = [
 const WISH_TEXT =
   "Wishing you a year full of laughter, love and little adventures. You make every day brighter 💖";
 
-// For testing on other days, open the page as: index.html?test=1
-const TEST_MODE = new URLSearchParams(window.location.search).has("test");
+// For testing on other days, open the page as: index.html?test=1  (or add #test to the URL)
+const TEST_MODE =
+  new URLSearchParams(window.location.search).has("test") || window.location.hash === "#test";
 
 // ---------- Helpers ----------
 const $ = (id) => document.getElementById(id);
