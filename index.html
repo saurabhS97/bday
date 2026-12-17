@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Special Day ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Background layers -->
+  <canvas id="stars"></canvas>
+  <div class="aurora"></div>
+  <div id="floaters"></div>
+  <div id="balloons"></div>
+  <canvas id="fx"></canvas>
+
+  <main class="card" id="card">
+    <!-- Not 21 Dec -->
+    <section id="not-today" class="hidden">
+      <div class="emoji-big float">🌙</div>
+      <h1>Not quite yet…</h1>
+      <p>Something magical happens on <strong>21 December</strong>.</p>
+      <div class="countdown" id="countdown">
+        <div><span id="cd-d">0</span><small>days</small></div>
+        <div><span id="cd-h">0</span><small>hours</small></div>
+        <div><span id="cd-m">0</span><small>mins</small></div>
+        <div><span id="cd-s">0</span><small>secs</small></div>
+      </div>
+    </section>
+
+    <!-- Ask for name -->
+    <section id="ask-name" class="hidden">
+      <div class="emoji-big float">💌</div>
+      <h1>Hey there!</h1>
+      <p>Who's visiting today?</p>
+      <form id="name-form">
+        <input id="name-input" type="text" placeholder="Type your name…" autocomplete="off" required />
+        <button type="submit">Enter ✨</button>
+      </form>
+      <p id="name-hint" class="hint hidden"></p>
+    </section>
+
+    <!-- Someone else -->
+    <section id="not-ari" class="hidden">
+      <div class="emoji-big float">🌟</div>
+      <h1 id="hello-text"></h1>
+      <p>Have a wonderful day!</p>
+      <button id="try-again">Try another name</button>
+    </section>
+
+    <!-- Gift to open -->
+    <section id="gift" class="hidden">
+      <p class="gift-label">There's something here for you…</p>
+      <button class="gift-box" id="gift-box" aria-label="Open your gift">
+        <div class="lid"><div class="bow"></div></div>
+        <div class="box"></div>
+      </button>
+      <p class="tap">Tap the gift to open 🎁</p>
+    </section>
+
+    <!-- Celebration -->
+    <section id="birthday" class="hidden">
+      <h1 class="bday-title" id="bday-title"></h1>
+      <h2 class="name-glow">Ari!</h2>
+
+      <div class="cake" id="cake" title="Click to blow out the candles">
+        <div class="candles">
+          <div class="candle"><div class="flame"></div></div>
+          <div class="candle"><div class="flame"></div></div>
+          <div class="candle"><div class="flame"></div></div>
+        </div>
+        <div class="tier top"></div>
+        <div class="tier bottom"></div>
+        <div class="plate"></div>
+      </div>
+      <p class="tap" id="cake-tip">Make a wish, then tap the cake to blow out the candles 🕯️</p>
+
+      <p class="wish" id="wish"></p>
+      <button id="more-confetti">More confetti! 🎊</button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,373 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --pink: #ff6ec4;
+  --violet: #7873f5;
+  --gold: #ffd36e;
+  --glass: rgba(255, 255, 255, 0.12);
+  --glass-border: rgba(255, 255, 255, 0.28);
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Poppins", "Segoe UI", system-ui, sans-serif;
+  background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+  color: #fff;
+  overflow: hidden;
+}
+
+/* ---------- Background layers ---------- */
+#stars, #fx { position: fixed; inset: 0; pointer-events: none; }
+#stars { z-index: 0; }
+#fx { z-index: 5; }
+
+.aurora {
+  position: fixed;
+  inset: -20%;
+  z-index: 0;
+  background:
+    radial-gradient(40% 30% at 20% 30%, rgba(255, 110, 196, 0.35), transparent 70%),
+    radial-gradient(40% 30% at 80% 20%, rgba(120, 115, 245, 0.35), transparent 70%),
+    radial-gradient(50% 35% at 50% 90%, rgba(74, 222, 128, 0.18), transparent 70%);
+  filter: blur(40px);
+  animation: aurora 18s ease-in-out infinite alternate;
+  transition: opacity 1.5s ease;
+}
+body.party .aurora { opacity: 1.6; filter: blur(30px) saturate(1.6); }
+
+@keyframes aurora {
+  0%   { transform: translate(0, 0) rotate(0deg) scale(1); }
+  50%  { transform: translate(4%, -3%) rotate(8deg) scale(1.1); }
+  100% { transform: translate(-4%, 3%) rotate(-6deg) scale(1); }
+}
+
+#floaters, #balloons { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+
+.floater {
+  position: absolute;
+  bottom: -40px;
+  animation: drift linear forwards;
+  opacity: 0.8;
+  filter: drop-shadow(0 0 6px rgba(255, 110, 196, 0.6));
+}
+@keyframes drift {
+  0%   { transform: translateY(0) translateX(0) rotate(0); opacity: 0; }
+  10%  { opacity: 0.85; }
+  100% { transform: translateY(-115vh) translateX(40px) rotate(25deg); opacity: 0; }
+}
+
+/* ---------- Card ---------- */
+.card {
+  position: relative;
+  z-index: 3;
+  width: min(92vw, 540px);
+  padding: 2.6rem 2rem;
+  text-align: center;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 28px;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+.card::before { /* animated glowing border */
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 30px;
+  padding: 2px;
+  background: conic-gradient(from var(--angle, 0deg), var(--pink), var(--violet), var(--gold), var(--pink));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+  animation: spinBorder 6s linear infinite;
+  opacity: 0.8;
+  pointer-events: none;
+}
+@property --angle { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+@keyframes spinBorder { to { --angle: 360deg; } }
+
+.card.shake { animation: shake 0.5s ease; }
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-10px) rotate(-1deg); }
+  40% { transform: translateX(10px) rotate(1deg); }
+  60% { transform: translateX(-6px); }
+  80% { transform: translateX(6px); }
+}
+
+.hidden { display: none !important; }
+section { animation: popIn 0.6s cubic-bezier(.2, 1.4, .4, 1); }
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.85) translateY(15px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+h1 { font-size: 2rem; margin-bottom: 0.6rem; font-weight: 700; }
+p  { font-size: 1.05rem; opacity: 0.9; margin-bottom: 0.4rem; }
+
+.emoji-big { font-size: 3.4rem; margin-bottom: 0.5rem; }
+.float { animation: float 3s ease-in-out infinite; }
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-10px); }
+}
+
+/* ---------- Countdown ---------- */
+.countdown {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1.4rem;
+}
+.countdown div {
+  min-width: 72px;
+  padding: 0.7rem 0.4rem;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--glass-border);
+}
+.countdown span { display: block; font-size: 1.8rem; font-weight: 700; }
+.countdown small { font-size: 0.75rem; opacity: 0.75; text-transform: uppercase; letter-spacing: 1px; }
+
+/* ---------- Form ---------- */
+form { display: flex; gap: 0.5rem; margin-top: 1.3rem; }
+input {
+  flex: 1;
+  padding: 0.85rem 1.1rem;
+  font: inherit;
+  color: #fff;
+  border-radius: 14px;
+  border: 1px solid var(--glass-border);
+  background: rgba(255, 255, 255, 0.12);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+input::placeholder { color: rgba(255, 255, 255, 0.6); }
+input:focus { border-color: var(--pink); box-shadow: 0 0 0 4px rgba(255, 110, 196, 0.25); }
+
+button {
+  padding: 0.85rem 1.4rem;
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+  background: linear-gradient(135deg, var(--pink), var(--violet));
+  box-shadow: 0 6px 18px rgba(120, 115, 245, 0.4);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+button:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 10px 26px rgba(255, 110, 196, 0.5); }
+button:active { transform: scale(0.97); }
+#try-again, #more-confetti { margin-top: 1.3rem; }
+
+.hint {
+  margin-top: 1.1rem;
+  padding: 0.85rem 1rem;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(255, 110, 196, 0.25), rgba(120, 115, 245, 0.25));
+  border: 1px solid rgba(255, 110, 196, 0.5);
+  font-size: 1.05rem;
+  animation: popIn 0.5s cubic-bezier(.2, 1.4, .4, 1);
+}
+
+/* ---------- Gift ---------- */
+.gift-label { font-size: 1.2rem; margin-bottom: 1.2rem; }
+.tap { font-size: 0.9rem; opacity: 0.75; margin-top: 0.9rem; }
+
+.gift-box {
+  position: relative;
+  width: 140px;
+  height: 140px;
+  margin: 0 auto;
+  display: block;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  animation: giftWiggle 1.6s ease-in-out infinite;
+}
+.gift-box:hover { transform: scale(1.06); box-shadow: none; }
+@keyframes giftWiggle {
+  0%, 100% { transform: rotate(0); }
+  10% { transform: rotate(-6deg); }
+  20% { transform: rotate(6deg); }
+  30% { transform: rotate(-3deg); }
+  40% { transform: rotate(0); }
+}
+.gift-box .box {
+  position: absolute;
+  bottom: 0; left: 10px;
+  width: 120px; height: 90px;
+  border-radius: 8px;
+  background:
+    linear-gradient(90deg, transparent 45%, var(--gold) 45% 55%, transparent 55%),
+    linear-gradient(135deg, var(--pink), #c43fa0);
+}
+.gift-box .lid {
+  position: absolute;
+  top: 28px; left: 0;
+  width: 140px; height: 30px;
+  border-radius: 8px;
+  background:
+    linear-gradient(90deg, transparent 45%, var(--gold) 45% 55%, transparent 55%),
+    linear-gradient(135deg, #ff8fd3, var(--pink));
+  transition: transform 0.7s cubic-bezier(.3, 1.6, .5, 1);
+  z-index: 2;
+}
+.gift-box .bow {
+  position: absolute;
+  top: -22px; left: 50%;
+  width: 46px; height: 24px;
+  transform: translateX(-50%);
+}
+.gift-box .bow::before, .gift-box .bow::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 22px; height: 22px;
+  border: 5px solid var(--gold);
+  border-radius: 50% 50% 0 50%;
+}
+.gift-box .bow::before { left: 0; transform: rotate(-20deg); }
+.gift-box .bow::after  { right: 0; transform: scaleX(-1) rotate(-20deg); }
+.gift-box.open { animation: none; }
+.gift-box.open .lid { transform: translateY(-90px) rotate(-25deg); }
+
+/* ---------- Birthday ---------- */
+.bday-title {
+  font-family: "Pacifico", "Segoe Script", "Brush Script MT", cursive;
+  font-weight: 400;
+  font-size: clamp(2.1rem, 8vw, 3.3rem);
+  line-height: 1.3;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.bday-title span {
+  display: inline-block;
+  animation: bounce 1.4s ease-in-out infinite;
+  background: linear-gradient(180deg, #fff, var(--gold));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.35));
+}
+.bday-title .gap { width: 0.4em; }
+@keyframes bounce {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50%      { transform: translateY(-12px) rotate(-3deg); }
+}
+
+.name-glow {
+  font-family: "Pacifico", "Segoe Script", "Brush Script MT", cursive;
+  font-weight: 400;
+  font-size: clamp(3.2rem, 13vw, 5.2rem);
+  margin: 0.2rem 0 0.6rem;
+  animation: glow 2s ease-in-out infinite alternate;
+}
+@keyframes glow {
+  from { text-shadow: 0 0 10px #fff, 0 0 24px var(--pink), 0 0 48px var(--pink); }
+  to   { text-shadow: 0 0 18px #fff, 0 0 40px var(--violet), 0 0 80px var(--violet); }
+}
+
+/* CSS cake */
+.cake {
+  position: relative;
+  width: 170px;
+  height: 150px;
+  margin: 0.4rem auto 0;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.cake:hover { transform: scale(1.04); }
+.cake .plate {
+  position: absolute; bottom: 0; left: -10px;
+  width: 190px; height: 14px; border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+}
+.cake .tier { position: absolute; left: 50%; transform: translateX(-50%); border-radius: 12px 12px 6px 6px; }
+.cake .bottom {
+  bottom: 8px; width: 160px; height: 60px;
+  background: linear-gradient(#ffb3de 0 22%, #8b5cf6 22% 100%);
+}
+.cake .top {
+  bottom: 66px; width: 116px; height: 44px;
+  background: linear-gradient(#fff3c4 0 28%, var(--pink) 28% 100%);
+}
+.cake .bottom::after, .cake .top::after { /* sprinkles */
+  content: "";
+  position: absolute; inset: 30% 10% 15%;
+  background-image:
+    radial-gradient(circle, #fff 2px, transparent 3px),
+    radial-gradient(circle, var(--gold) 2px, transparent 3px);
+  background-size: 22px 18px, 26px 20px;
+  background-position: 0 0, 11px 9px;
+  opacity: 0.8;
+}
+.candles {
+  position: absolute; bottom: 108px; left: 50%;
+  transform: translateX(-50%);
+  display: flex; gap: 22px;
+}
+.candle {
+  position: relative;
+  width: 10px; height: 34px;
+  border-radius: 3px;
+  background: repeating-linear-gradient(45deg, #fff 0 5px, #ff6ec4 5px 10px);
+}
+.flame {
+  position: absolute; top: -22px; left: 50%;
+  width: 12px; height: 20px;
+  transform: translateX(-50%);
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  background: radial-gradient(circle at 50% 70%, #fff 0 20%, #ffd36e 40%, #ff8a00 75%);
+  box-shadow: 0 0 14px 4px rgba(255, 200, 80, 0.75);
+  animation: flicker 0.25s ease-in-out infinite alternate;
+  transition: opacity 0.4s, transform 0.4s;
+}
+@keyframes flicker {
+  from { transform: translateX(-50%) scale(1) rotate(-3deg); }
+  to   { transform: translateX(-50%) scale(1.1, 0.92) rotate(3deg); }
+}
+.cake.blown .flame { opacity: 0; transform: translateX(-50%) scale(0.2); animation: none; }
+
+.wish {
+  min-height: 3.2em;
+  margin-top: 0.9rem;
+  font-size: 1.12rem;
+  line-height: 1.6;
+}
+.wish::after { content: "▍"; animation: blink 0.9s steps(1) infinite; margin-left: 2px; }
+.wish.done::after { content: ""; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* ---------- Balloons ---------- */
+.balloon {
+  position: absolute;
+  bottom: -160px;
+  border-radius: 50% 50% 48% 48%;
+  animation: floatUp linear forwards;
+  opacity: 0.92;
+}
+.balloon::after {
+  content: "";
+  position: absolute;
+  top: 100%; left: 50%;
+  width: 1px; height: 80px;
+  background: rgba(255, 255, 255, 0.6);
+}
+@keyframes floatUp {
+  0%   { transform: translateY(0) rotate(-5deg); }
+  50%  { transform: translateY(-60vh) rotate(5deg); }
+  100% { transform: translateY(-135vh) rotate(-5deg); }
+}
+
+@media (max-width: 420px) {
+  .countdown div { min-width: 60px; }
+  .countdown span { font-size: 1.4rem; }
+  form { flex-direction: column; }
+}
